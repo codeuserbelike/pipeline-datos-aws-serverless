@@ -1,0 +1,204 @@
+{
+  "bank": "Banco Caribe Digital (Synthetic Data)",
+  "mode": "Local In-Memory AWS Emulation (moto @mock_aws)",
+  "ingestion_runs": {
+    "batch_2026_04_10_json": {
+      "processed_files": 1,
+      "skipped_duplicate_files": 0,
+      "valid_records": 60,
+      "quarantined_records": 5,
+      "curated_keys": [
+        "curated/year=2026/month=04/day=10/banco_caribe_tx_20260410.jsonl"
+      ],
+      "quarantine_keys": [
+        "quarantine/banco_caribe_tx_20260410_quarantine.jsonl"
+      ],
+      "kpi_partitions_updated": 4
+    },
+    "batch_2026_04_11_csv": {
+      "processed_files": 1,
+      "skipped_duplicate_files": 0,
+      "valid_records": 60,
+      "quarantined_records": 1,
+      "curated_keys": [
+        "curated/year=2026/month=04/day=11/banco_caribe_tx_20260411.jsonl"
+      ],
+      "quarantine_keys": [
+        "quarantine/banco_caribe_tx_20260411_quarantine.jsonl"
+      ],
+      "kpi_partitions_updated": 4
+    },
+    "duplicate_redelivery_check": {
+      "processed_files": 0,
+      "skipped_duplicate_files": 1,
+      "valid_records": 0,
+      "quarantined_records": 0,
+      "curated_keys": [],
+      "quarantine_keys": [],
+      "kpi_partitions_updated": 0
+    }
+  },
+  "totals": {
+    "total_input_records": 126,
+    "total_valid_records": 120,
+    "total_quarantined_records": 6,
+    "duplicate_events_skipped": 1
+  },
+  "quarantine_reasons_sample": [
+    {
+      "tx_id": "TX-20260410-BAD1",
+      "errors": [
+        "amount_cop must be positive, got -150000"
+      ]
+    },
+    {
+      "tx_id": "TX-20260410-BAD2",
+      "errors": [
+        "invalid channel 'BRANCH'; expected one of ['APP', 'ATM', 'POS', 'WEB']"
+      ]
+    },
+    {
+      "tx_id": "TX-20260410-BAD3",
+      "errors": [
+        "invalid ISO-8601 timestamp: not-a-timestamp"
+      ]
+    },
+    {
+      "tx_id": "",
+      "errors": [
+        "missing required field: tx_id",
+        "latency_ms must be non-negative, got -10"
+      ]
+    },
+    {
+      "tx_id": "TX-20260410-0001",
+      "errors": [
+        "duplicate tx_id in batch: TX-20260410-0001"
+      ]
+    },
+    {
+      "tx_id": "TX-20260411-BAD1",
+      "errors": [
+        "amount_cop must be positive, got 0"
+      ]
+    }
+  ],
+  "api_query_all_kpis": {
+    "count": 8,
+    "filters": {
+      "channel": "ALL",
+      "date": "ALL"
+    },
+    "kpis": [
+      {
+        "channel": "APP",
+        "tx_date": "2026-04-10",
+        "tx_count": 15,
+        "failed_count": 1,
+        "failure_rate_pct": 6.67,
+        "total_amount_cop": 15435028.2,
+        "avg_latency_ms": 194.33,
+        "updated_at": "2026-12-13T00:29:43.738692Z"
+      },
+      {
+        "channel": "ATM",
+        "tx_date": "2026-04-10",
+        "tx_count": 15,
+        "failed_count": 3,
+        "failure_rate_pct": 20.0,
+        "total_amount_cop": 11013168.2,
+        "avg_latency_ms": 394.2,
+        "updated_at": "2026-12-13T00:29:43.738692Z"
+      },
+      {
+        "channel": "POS",
+        "tx_date": "2026-04-10",
+        "tx_count": 15,
+        "failed_count": 1,
+        "failure_rate_pct": 6.67,
+        "total_amount_cop": 8146313.76,
+        "avg_latency_ms": 261.2,
+        "updated_at": "2026-12-13T00:29:43.738692Z"
+      },
+      {
+        "channel": "WEB",
+        "tx_date": "2026-04-10",
+        "tx_count": 15,
+        "failed_count": 3,
+        "failure_rate_pct": 20.0,
+        "total_amount_cop": 28436733.48,
+        "avg_latency_ms": 288.0,
+        "updated_at": "2026-12-13T00:29:43.738692Z"
+      },
+      {
+        "channel": "APP",
+        "tx_date": "2026-04-11",
+        "tx_count": 15,
+        "failed_count": 0,
+        "failure_rate_pct": 0.0,
+        "total_amount_cop": 15865933.3,
+        "avg_latency_ms": 190.2,
+        "updated_at": "2026-12-13T00:29:43.810060Z"
+      },
+      {
+        "channel": "ATM",
+        "tx_date": "2026-04-11",
+        "tx_count": 15,
+        "failed_count": 0,
+        "failure_rate_pct": 0.0,
+        "total_amount_cop": 8912284.63,
+        "avg_latency_ms": 416.2,
+        "updated_at": "2026-12-13T00:29:43.810060Z"
+      },
+      {
+        "channel": "POS",
+        "tx_date": "2026-04-11",
+        "tx_count": 15,
+        "failed_count": 1,
+        "failure_rate_pct": 6.67,
+        "total_amount_cop": 7323562.09,
+        "avg_latency_ms": 269.33,
+        "updated_at": "2026-12-13T00:29:43.810060Z"
+      },
+      {
+        "channel": "WEB",
+        "tx_date": "2026-04-11",
+        "tx_count": 15,
+        "failed_count": 1,
+        "failure_rate_pct": 6.67,
+        "total_amount_cop": 36643628.91,
+        "avg_latency_ms": 309.0,
+        "updated_at": "2026-12-13T00:29:43.810060Z"
+      }
+    ]
+  },
+  "api_query_app_only": {
+    "count": 2,
+    "filters": {
+      "channel": "APP",
+      "date": "ALL"
+    },
+    "kpis": [
+      {
+        "channel": "APP",
+        "tx_date": "2026-04-10",
+        "tx_count": 15,
+        "failed_count": 1,
+        "failure_rate_pct": 6.67,
+        "total_amount_cop": 15435028.2,
+        "avg_latency_ms": 194.33,
+        "updated_at": "2026-12-13T00:29:43.738692Z"
+      },
+      {
+        "channel": "APP",
+        "tx_date": "2026-04-11",
+        "tx_count": 15,
+        "failed_count": 0,
+        "failure_rate_pct": 0.0,
+        "total_amount_cop": 15865933.3,
+        "avg_latency_ms": 190.2,
+        "updated_at": "2026-12-13T00:29:43.810060Z"
+      }
+    ]
+  }
+}
