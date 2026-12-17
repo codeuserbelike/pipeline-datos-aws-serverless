@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -29,3 +29,9 @@ jobs:
 
       - name: Run local end-to-end demo
         run: python scripts/run_local_demo.py
+
+      - name: Security SAST scan (Bandit)
+        run: |
+          pip install bandit
+          bandit -r lambdas scripts -ll
+
